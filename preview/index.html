@@ -188,13 +188,15 @@ function go(i){
   var slides = track.children;
   if(i < 0 || i >= slides.length) return;
   slides[i].scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+  setTimeout(update, 450);
+  setTimeout(update, 900);
 }
 
-var tick = false;
+var scrollT = null;
 track.addEventListener("scroll", function(){
-  if(tick) return;
-  tick = true;
-  requestAnimationFrame(function(){ tick = false; update(); });
+  update();
+  clearTimeout(scrollT);
+  scrollT = setTimeout(update, 140);
 }, {passive:true});
 
 dots.addEventListener("click", function(e){
