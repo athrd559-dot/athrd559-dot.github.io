@@ -58,7 +58,7 @@ footer p{font-size:13px;color:var(--muted);margin:0;line-height:1.8}
 .vbar{display:flex;align-items:center;gap:8px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:rgba(248,239,223,.95);border-bottom:1px solid var(--line)}
 .vbar button{background:none;border:0;font:inherit;color:var(--ink);font-weight:600;font-size:15px;padding:7px 6px;cursor:pointer;display:flex;align-items:center;gap:3px}
 .vname{flex:1;text-align:center;font-family:AthrKufi;font-size:15.5px;line-height:1.3}
-.vcount{font-size:12.5px;color:var(--muted);min-width:46px;text-align:left;font-variant-numeric:tabular-nums}
+.vcount{font-size:12.5px;color:var(--muted);min-width:56px;text-align:left;white-space:nowrap}
 .dots{display:flex;justify-content:center;align-items:center;gap:8px;padding:9px 0 1px}
 .dot{width:7px;height:7px;border-radius:50%;border:0;background:rgba(58,31,20,.22);padding:0;cursor:pointer;transition:background .15s,transform .15s}
 .dot.on{background:var(--terra);transform:scale(1.45)}
@@ -179,7 +179,7 @@ function update(){
     if(d < bd){ bd = d; best = i; }
   }
   idx = best;
-  vcount.textContent = ar(idx + 1) + " / " + ar(slides.length);
+  vcount.textContent = ar(idx + 1) + " من " + ar(slides.length);
   var ds = dots.children;
   for(var k=0;k<ds.length;k++){ ds[k].classList.toggle("on", k === idx); }
 }
